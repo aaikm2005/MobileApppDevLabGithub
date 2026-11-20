@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'block.dart';
+
 void main() {
   runApp(const PageUtama());
 }
@@ -75,90 +77,25 @@ class PageUtama extends StatelessWidget {
               ),
               const SizedBox(height: 40),
 
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 201, 209, 157),
-                        borderRadius: BorderRadius.circular(14.0),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Image.asset(
-                            'assets/images/skincare-homepage-photo.jpg',
-                            width: 50,
-                          ),
-                          const SizedBox(height: 10),
-                          const Text("100%"),
-                          const SizedBox(height: 10),
-                          const Text("Angel Juliana"),
-                        ],
-                      ),
+                    block(
+                      "some title",
+                      image: "assets/images/skincare-homepage-photo.jpg",
+                      colour: Color.fromARGB(255, 223, 96, 96),
                     ),
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 209, 157, 157),
-                        borderRadius: BorderRadius.circular(14.0),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Image.asset(
-                            'assets/images/skincare-homepage-photo.jpg',
-                            width: 50,
-                          ),
-                          const SizedBox(height: 10),
-                          const Text("100%"),
-                          const SizedBox(height: 10),
-                          const Text("Angel Juliana"),
-                        ],
-                      ),
+                    block(
+                      "title lagi",
+                      image: "assets/images/skincare-homepage-photo.jpg",
+                      colour: Color.fromARGB(255, 206, 118, 118),
                     ),
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 157, 194, 209),
-                        borderRadius: BorderRadius.circular(14.0),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Image.asset(
-                            'assets/images/skincare-homepage-photo.jpg',
-                            width: 50,
-                          ),
-                          const SizedBox(height: 10),
-                          const Text("100%"),
-                          const SizedBox(height: 10),
-                          const Text("Angel Juliana"),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: const Color.fromARGB(255, 162, 209, 157),
-                        borderRadius: BorderRadius.circular(14.0),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Image.asset(
-                            'assets/images/skincare-homepage-photo.jpg',
-                            width: 50,
-                          ),
-                          const SizedBox(height: 10),
-                          const Text("100%"),
-                          const SizedBox(height: 10),
-                          const Text("Angel Juliana"),
-                        ],
-                      ),
+                    block(
+                      "title lagi sekali",
+                      image: "assets/images/skincare-homepage-photo.jpg",
+                      colour: Color.fromARGB(255, 211, 147, 147),
                     ),
                   ],
                 ),
