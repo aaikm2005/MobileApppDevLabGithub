@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'screen/home.dart';
-import 'block.dart';
+import 'components/block.dart';
 
 void main() {
   runApp(const PageUtama());
