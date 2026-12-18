@@ -8,10 +8,12 @@ class HomePage extends StatelessWidget {
     super.key,
     required this.isDarkMode,
     required this.onToggleTheme,
+    required this.bottomNavigationBar,
   });
 
   final bool isDarkMode;
   final void Function() onToggleTheme;
+  final Widget bottomNavigationBar;
 
   void doSomething() {
     print('button sua kena tekan');
@@ -114,6 +116,7 @@ class HomePage extends StatelessWidget {
           ],
         ),
       ),
+      bottomNavigationBar: bottomNavigationBar,
     );
   }
 }

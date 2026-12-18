@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobiledevlab1/screen/settings.dart';
 
 import 'screen/home.dart';
 import 'components/block.dart';
@@ -15,6 +16,7 @@ class PageUtama extends StatefulWidget {
 }
 
 class _PageUtamaState extends State<PageUtama> {
+  int _selectedIndex = 0;
   ThemeMode _themeMode = ThemeMode.light;
 
   void _toggleTheme() {
@@ -27,6 +29,32 @@ class _PageUtamaState extends State<PageUtama> {
     });
   }
 
+  //keeping ttrack of the index
+  //create private widget for the bottom nav bar
+
+  void _onNavigationTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  BottomNavigationBar _bottomNavigationBar() {
+    return BottomNavigationBar(
+      currentIndex: _selectedIndex,
+      onTap: _onNavigationTapped,
+      items: const [
+        BottomNavigationBarItem(
+          icon: Icon(Icons.home),
+          label: 'Home',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.settings),
+          label: 'Settings',
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -34,10 +62,15 @@ class _PageUtamaState extends State<PageUtama> {
       debugShowCheckedModeBanner: false,
       theme: ThemeData.light(),
       darkTheme: ThemeData.dark(),
-      home: HomePage(
-        isDarkMode: _themeMode == ThemeMode.dark,
-        onToggleTheme: _toggleTheme,
-      ),
+      home: _selectedIndex == 0
+          ? HomePage(
+              isDarkMode: _themeMode == ThemeMode.dark,
+              onToggleTheme: _toggleTheme,
+              bottomNavigationBar: _bottomNavigationBar(),
+            )
+          : SettingScreen(
+              bottomNavigationBar: _bottomNavigationBar(),
+            ),
     );
   }
 }
